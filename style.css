@@ -1,0 +1,839 @@
+/* =========================================================
+   VARIABEL WARNA & FONT SESUAI MOCKUP KELOMPOK 9
+========================================================= */
+:root {
+  --bg-tan: #b9935a;
+  --brown-nav: #614526;
+  --brown-card: #654829;
+  --brown-btn: #7c5c38;
+  --brown-clue: #8c6b43;
+  --brown-shadow: #332211;
+  --cream-card: #f6efd8;
+  --paper-front: #f4efe4;
+  --paper-back: #d6d2c8;
+
+  --text-dark: #14100c;
+  --text-light: #ffffff;
+  --title-red: #df3a32;
+  --locked-red: #e02424;
+  --petunjuk-red: #7a1515;
+
+  --green-fakta: #065200;
+  --red-hoax: #6b0000;
+  --brown-unverified: #593e22;
+
+  --stamp-green: #169c32;
+  --stamp-red: #cc1616;
+
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+  --font-condensed: 'Oswald', sans-serif;
+  --font-impact: 'Anton', Impact, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: var(--font-mono);
+  background-color: var(--bg-tan);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button,
+input {
+  font-family: var(--font-mono);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+button:hover {
+  filter: brightness(1.06);
+}
+
+button:active {
+  transform: translate(2px, 2px);
+}
+
+/* =========================================================
+   NAVBAR ATAS (LAYAR 3 - 10)
+========================================================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 68px;
+  background-color: var(--brown-nav);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 64px;
+  z-index: 100;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.nav-btn {
+  background: transparent;
+  color: var(--text-light);
+  font-size: 1.15rem;
+  font-weight: 400;
+  padding: 6px 4px;
+}
+
+.nav-btn.active {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* =========================================================
+   STRUKTUR UMUM SCREEN
+========================================================= */
+.screen {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Layar Meja Detektif (Layar 1 & 2) */
+.screen-desk {
+  background-image: url('assets/Background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+/* Layar Papan Investigasi (Layar 3 - 10) */
+.screen-board {
+  background-color: var(--bg-tan);
+  padding: 96px 48px 40px;
+  justify-content: center;
+  align-items: center;
+}
+
+.board-container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   LAYAR 1 & 2: BERANDA & INPUT NAMA
+========================================================= */
+.desk-center-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 960px;
+}
+
+.main-title {
+  font-family: var(--font-mono);
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--title-red);
+  text-shadow: 2px 3px 0px rgba(0, 0, 0, 0.5);
+  margin-bottom: 18px;
+}
+
+.logo-wrapper {
+  width: 245px;
+  height: 245px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 26px;
+}
+
+.detective-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Membuat latar putih pada Logo.png menyatu transparan dengan kertas latar */
+  mix-blend-mode: multiply;
+}
+
+/* Tombol Menu Beranda */
+.beranda-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 260px;
+}
+
+.pill-btn {
+  background-color: var(--brown-btn);
+  color: var(--text-light);
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 4px 5px 0px rgba(42, 27, 12, 0.55);
+}
+
+.pill-btn-menu {
+  width: 100%;
+  padding: 13px 24px;
+  font-size: 1.35rem;
+}
+
+/* Form Input Nama (Layar 2) */
+.nama-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 560px;
+  margin-top: 24px;
+}
+
+.pill-input {
+  flex: 1;
+  background-color: var(--brown-btn);
+  color: var(--text-light);
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  box-shadow: 4px 5px 0px rgba(42, 27, 12, 0.55);
+}
+
+.pill-input::placeholder {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.circle-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: var(--brown-btn);
+  color: var(--text-light);
+  font-size: 1.45rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 4px 5px 0px rgba(42, 27, 12, 0.55);
+}
+
+/* =========================================================
+   HEADER PILL & KARTU UMUM
+========================================================= */
+.header-pill-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 34px;
+}
+
+.header-pill {
+  background-color: var(--brown-card);
+  color: var(--text-light);
+  font-size: 1.85rem;
+  font-weight: 700;
+  padding: 14px 96px;
+  border-radius: 999px;
+  border: 2px solid var(--brown-shadow);
+  box-shadow: 5px 5px 0px var(--brown-shadow);
+  letter-spacing: 0.04em;
+}
+
+.header-pill-wide {
+  padding: 14px 72px;
+  font-size: 1.65rem;
+}
+
+.cream-card,
+.cream-panel {
+  background-color: var(--cream-card);
+  border-radius: 30px;
+  box-shadow: 6px 6px 0px var(--brown-shadow);
+}
+
+
+/* =========================================================
+   LAYAR 3: PILIH KASUS (3.level.png)
+========================================================= */
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 44px;
+}
+
+.level-card {
+  background-color: var(--brown-card);
+  color: var(--text-light);
+  border-radius: 32px;
+  padding: 28px 30px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 7px 7px 0px var(--brown-shadow);
+  min-height: 450px;
+}
+
+.level-title {
+  font-size: 2.3rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.level-rank {
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+.level-desc {
+  font-size: 1rem;
+  line-height: 1.48;
+  text-align: left;
+  width: 100%;
+  flex: 1;
+  margin-bottom: 24px;
+}
+
+.pill-btn-card {
+  padding: 11px 32px;
+  font-size: 1.15rem;
+  min-width: 195px;
+}
+
+.pill-btn-card.locked {
+  color: var(--locked-red);
+  letter-spacing: 0.05em;
+}
+
+/* =========================================================
+   LAYAR 4: LAYAR BERMAIN (4.Kasus.jpg)
+========================================================= */
+.play-layout {
+  width: 100%;
+  max-width: 1260px;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 44px;
+  align-items: center;
+}
+
+/* Kertas Bergaris di Sisi Kiri */
+.paper-stack {
+  position: relative;
+  width: 100%;
+  padding: 10px;
+}
+
+.paper-back {
+  position: absolute;
+  inset: 14px 4px 6px 18px;
+  background-color: var(--paper-back);
+  transform: rotate(3.2deg);
+  box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.28);
+  z-index: 1;
+}
+
+.paper-front {
+  position: relative;
+  z-index: 2;
+  background-color: var(--paper-front);
+  /* Garis buku tulis horizontal & garis margin merah vertikal */
+  background-image:
+    linear-gradient(90deg, transparent 22px, rgba(210, 95, 95, 0.35) 22px, rgba(210, 95, 95, 0.35) 23px, transparent 23px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 23px,
+      rgba(180, 165, 145, 0.35) 24px
+    );
+  padding: 26px 24px 28px 32px;
+  min-height: 520px;
+  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.3);
+}
+
+.case-content {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--text-dark);
+  white-space: pre-line;
+}
+
+/* Panel Kontrol Kanan */
+.play-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.status-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.status-pill {
+  background-color: var(--brown-btn);
+  color: var(--text-light);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 13px 20px;
+  border-radius: 999px;
+  box-shadow: 4px 4px 0px var(--brown-shadow);
+}
+
+.clue-btn-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.pill-btn-clue {
+  padding: 12px 28px;
+  font-size: 1rem;
+  box-shadow: 4px 4px 0px var(--brown-shadow);
+}
+
+.clue-box {
+  background-color: var(--brown-clue);
+  color: var(--text-light);
+  border-radius: 26px;
+  padding: 24px 28px;
+  min-height: 225px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.clue-heading {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.clue-body {
+  font-size: 1.02rem;
+  line-height: 1.48;
+  white-space: pre-line;
+}
+
+/* 3 Tombol Keputusan (FAKTA / HOAX / BELUM TERVERIFIKASI) */
+.decision-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.decision-btn {
+  height: 108px;
+  color: var(--text-light);
+  font-weight: 700;
+  font-size: 1.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  box-shadow: 5px 5px 0px rgba(35, 22, 10, 0.55);
+}
+
+.btn-fakta {
+  background-color: var(--green-fakta);
+}
+
+.btn-hoax {
+  background-color: var(--red-hoax);
+}
+
+.btn-unverified {
+  background-color: var(--brown-unverified);
+  font-size: 1.12rem;
+  line-height: 1.3;
+}
+
+/* =========================================================
+   LAYAR 5, 6, 7: UMPAN BALIK JAWABAN
+========================================================= */
+.feedback-wrapper {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  justify-content: center;
+}
+
+.torn-paper-card {
+  position: relative;
+  width: 100%;
+  background-color: var(--cream-card);
+  padding: 110px 64px 44px;
+  /* Efek pinggiran kertas sobek atas & bawah */
+  clip-path: polygon(
+    0% 1%, 6% 0%, 14% 1.5%, 23% 0.2%, 34% 1.2%, 45% 0%, 56% 1.8%, 68% 0.3%, 79% 1.4%, 90% 0.2%, 100% 1%,
+    99.5% 25%, 100% 50%, 99.4% 75%, 100% 99%,
+    91% 98.5%, 80% 100%, 67% 98.7%, 54% 99.8%, 42% 98.5%, 29% 100%, 17% 98.8%, 7% 99.7%, 0% 99%,
+    0.5% 74%, 0% 48%, 0.6% 24%
+  );
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+/* Stempel COMPLETED / UNSOLVED */
+.stamp {
+  position: absolute;
+  top: 26px;
+  left: 34px;
+  font-family: var(--font-condensed);
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 18px;
+  border: 4px solid currentColor;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  transform: rotate(-6deg);
+  user-select: none;
+}
+
+.stamp-completed {
+  color: var(--stamp-green);
+}
+
+.stamp-unsolved {
+  color: var(--stamp-red);
+}
+
+/* +10 POIN / -0 POIN */
+.points-indicator {
+  position: absolute;
+  top: 52px;
+  right: 48px;
+  font-family: var(--font-impact);
+  font-size: 2.2rem;
+  letter-spacing: 0.04em;
+}
+
+.points-win {
+  color: var(--stamp-green);
+}
+
+.points-lose {
+  color: var(--stamp-red);
+}
+
+.feedback-body {
+  margin-bottom: 36px;
+}
+
+.feedback-status-line {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.feedback-explanation {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.feedback-action {
+  display: flex;
+  justify-content: center;
+}
+
+.pill-btn-next {
+  background-color: var(--brown-card);
+  padding: 18px 46px;
+  font-size: 1.45rem;
+  box-shadow: 5px 5px 0px var(--brown-shadow);
+}
+
+/* =========================================================
+   LAYAR 8: LAPORAN AKHIR INVESTIGASI (8.laporan.png)
+========================================================= */
+.laporan-panel {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 36px 48px 34px;
+  text-align: center;
+}
+
+.laporan-stat-main {
+  font-family: var(--font-condensed);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.laporan-boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  margin: 28px 0 24px;
+}
+
+.stat-outline-box {
+  padding: 12px 20px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  background-color: transparent;
+}
+
+.box-benar {
+  border: 2px solid var(--stamp-green);
+}
+
+.box-salah {
+  border: 2px solid var(--stamp-red);
+}
+
+.rank-badge-box {
+  display: inline-block;
+  background-color: var(--brown-clue);
+  color: var(--text-dark);
+  border: 2px solid var(--text-dark);
+  padding: 12px 28px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+.laporan-actions {
+  display: flex;
+  justify-content: center;
+  gap: 54px;
+}
+
+.pill-btn-action {
+  background-color: var(--brown-card);
+  padding: 14px 44px;
+  font-size: 1.45rem;
+  letter-spacing: 0.08em;
+  min-width: 240px;
+  box-shadow: 5px 5px 0px var(--brown-shadow);
+}
+
+/* =========================================================
+   LAYAR 9: SKOR & PENCAPAIAN (9.skor akhir.png)
+========================================================= */
+.skor-top-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 32px;
+}
+
+.skor-level-card {
+  padding: 28px 24px 34px;
+  text-align: center;
+}
+
+.skor-level-title {
+  font-family: var(--font-condensed);
+  font-size: 2.35rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.skor-level-sub {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.skor-level-value {
+  font-family: var(--font-condensed);
+  font-size: 2.3rem;
+  font-weight: 700;
+}
+
+.status-locked-text {
+  color: var(--stamp-red);
+}
+
+.skor-bottom-card {
+  padding: 32px 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.skor-totals {
+  font-family: var(--font-condensed);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.skor-current-rank {
+  font-family: var(--font-condensed);
+  font-size: 2.1rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.3;
+  padding-right: 40px;
+}
+
+/* =========================================================
+   LAYAR 10: BUKU PANDUAN DETEKTIF (10.buku panduan.png)
+========================================================= */
+.panduan-container {
+  max-width: 1180px;
+}
+
+.panduan-header {
+  margin-bottom: 22px;
+}
+
+.panduan-title {
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.panduan-subtitle {
+  color: var(--text-light);
+  font-size: 1.02rem;
+}
+
+.panduan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 48px;
+}
+
+.panduan-card {
+  padding: 26px 32px 30px;
+  min-height: 205px;
+}
+
+.petunjuk-label {
+  color: var(--petunjuk-red);
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.petunjuk-topic {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.petunjuk-desc {
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+/* =========================================================
+   POP-UP MODAL 11 & 12 (BERKAS TERKUNCI & SELESAI)
+========================================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(24, 16, 8, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 500;
+}
+
+.modal-box {
+  background-color: var(--cream-card);
+  border-radius: 28px;
+  max-width: 720px;
+  width: 100%;
+  padding: 40px 44px 36px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.modal-title {
+  color: var(--brown-card);
+  font-size: 2.1rem;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.modal-desc {
+  color: var(--text-dark);
+  font-size: 1.25rem;
+  line-height: 1.55;
+  margin-bottom: 30px;
+}
+
+.pill-btn-modal {
+  background-color: var(--brown-card);
+  padding: 14px 56px;
+  font-size: 1.35rem;
+  box-shadow: 5px 5px 0px var(--brown-shadow);
+}
+
+/* =========================================================
+   RESPONSIVE (TABLET & LAYAR KECIL)
+========================================================= */
+@media (max-width: 960px) {
+  .navbar {
+    padding: 0 24px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .screen-board {
+    padding: 88px 24px 32px;
+  }
+
+  .level-grid,
+  .play-layout,
+  .skor-top-grid,
+  .panduan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skor-bottom-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .skor-current-rank {
+    padding-right: 0;
+  }
+
+  .laporan-boxes,
+  .laporan-actions {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    gap: 18px;
+  }
+}
