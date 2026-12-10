@@ -158,21 +158,21 @@ button:active {
 
 .main-title {
   font-family: var(--font-mono);
-  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
-  font-weight: 400;
+  font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+  font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--title-red);
-  text-shadow: 2px 3px 0px rgba(0, 0, 0, 0.5);
-  margin-bottom: 18px;
+  text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.55);
+  margin-bottom: 8px;
 }
 
 .logo-wrapper {
-  width: 245px;
-  height: 245px;
+  width: 340px;
+  height: 340px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 26px;
+  margin-bottom: 14px;
 }
 
 .detective-logo {
@@ -187,10 +187,11 @@ button:active {
 .beranda-menu {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
   width: 100%;
   max-width: 260px;
 }
+
 
 .pill-btn {
   background-color: var(--brown-btn);
