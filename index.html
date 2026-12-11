@@ -18,6 +18,9 @@
        TOP NAVIGATION BAR (Tampil pada Layar 3 s/d 10)
   ========================================================== -->
   <header id="top-navbar" class="navbar hidden">
+    <div class="nav-player">
+      Agen: <span id="nav-player-name">Detektif Anonim</span>
+    </div>
     <nav class="nav-links">
       <button type="button" class="nav-btn" data-target="screen-beranda">Beranda</button>
       <button type="button" class="nav-btn" data-target="screen-panduan">Buku Panduan</button>
@@ -309,6 +312,12 @@
             <p id="current-rank-title">Detektif Magang</p>
           </div>
         </article>
+
+        <div class="skor-reset-wrapper">
+          <button type="button" id="btn-reset-skor" class="pill-btn pill-btn-reset">
+            Reset Riwayat Skor
+          </button>
+        </div>
       </div>
     </section>
 
@@ -382,7 +391,8 @@
     </div>
   </div>
 
-  <!-- Database Kasus -->
+  <!-- Database Kasus & Logika Permainan -->
   <script src="cases.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

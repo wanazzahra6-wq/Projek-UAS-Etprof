@@ -81,9 +81,19 @@ button:active {
   background-color: var(--brown-nav);
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   padding: 0 64px;
   z-index: 100;
+}
+
+.nav-player {
+  color: var(--cream-card);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 280px;
 }
 
 .nav-links {
@@ -192,7 +202,6 @@ button:active {
   max-width: 260px;
 }
 
-
 .pill-btn {
   background-color: var(--brown-btn);
   color: var(--text-light);
@@ -282,7 +291,6 @@ button:active {
   border-radius: 30px;
   box-shadow: 6px 6px 0px var(--brown-shadow);
 }
-
 
 /* =========================================================
    LAYAR 3: PILIH KASUS (3.level.png)
@@ -836,5 +844,48 @@ button:active {
     grid-template-columns: 1fr;
     flex-direction: column;
     gap: 18px;
+  }
+}
+
+/* =========================================================
+   TAMBAHAN: STATUS CLUE HABIS & TOMBOL RESET SKOR
+========================================================= */
+.pill-btn-clue:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+.skor-reset-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.pill-btn-reset {
+  background-color: var(--red-hoax);
+  padding: 12px 34px;
+  font-size: 1.05rem;
+  box-shadow: 4px 4px 0px var(--brown-shadow);
+}
+
+@media (max-width: 720px) {
+  .navbar {
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .nav-player {
+    font-size: 0.85rem;
+    max-width: 130px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-btn {
+    font-size: 0.9rem;
   }
 }
