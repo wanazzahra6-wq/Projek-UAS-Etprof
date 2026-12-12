@@ -32,64 +32,49 @@ const gameState = {
   score: 0,
   correct: 0,
   wrong: 0,
-  clueStage: 0,
+  clueStage: 1,
   isAnswered: false
 };
 
 /* =========================================================
-   REFERENSI ELEMEN DOM
+   REFERENSI ELEMEN DOM (SESUAI ID DI INDEX.HTML)
 ========================================================= */
-const topNavbar = document.getElementById('top-navbar');
-const navPlayerName = document.getElementById('nav-player-name');
-const navButtons = document.querySelectorAll('.nav-btn');
 const screens = document.querySelectorAll('.screen');
-
-const btnMulai = document.getElementById('btn-mulai');
-const btnSelesai = document.getElementById('btn-selesai');
-const btnPanduan = document.getElementById('btn-panduan');
-const formNama = document.getElementById('form-nama');
-const inputNama = document.getElementById('input-nama');
-
-const levelButtons = document.querySelectorAll('[data-select-level]');
+const inputNama = document.getElementById('input-player-name');
 const btnLevelSusah = document.getElementById('btn-level-susah');
 
 const caseTextEl = document.getElementById('case-text');
-const playLevelLabel = document.getElementById('play-level-label');
-const playCaseNumber = document.getElementById('play-case-number');
-const playScoreEl = document.getElementById('play-score');
-const btnMintaClue = document.getElementById('btn-minta-clue');
-const clueCountEl = document.getElementById('clue-count');
+const playLevelLabel = document.getElementById('hud-level');
+const playCaseNumber = document.getElementById('hud-case');
+const playScoreEl = document.getElementById('hud-score');
+const btnMintaClue = document.getElementById('btn-clue');
 const clueTitleEl = document.getElementById('clue-title');
 const clueTextEl = document.getElementById('clue-text');
-const decisionButtons = document.querySelectorAll('.decision-btn');
 
 const feedbackStamp = document.getElementById('feedback-stamp');
 const feedbackPoints = document.getElementById('feedback-points');
 const feedbackStatus = document.getElementById('feedback-status');
-const feedbackExplanation = document.getElementById('feedback-explanation');
+const feedbackExplanation = document.getElementById('feedback-desc');
 const btnNextCase = document.getElementById('btn-next-case');
 
-const laporanSkor = document.getElementById('laporan-skor');
-const laporanAkurasi = document.getElementById('laporan-akurasi');
-const laporanBenar = document.getElementById('laporan-benar');
-const laporanSalah = document.getElementById('laporan-salah');
-const laporanPangkat = document.getElementById('laporan-pangkat');
-const btnMainLagi = document.getElementById('btn-main-lagi');
-const btnLaporanBeranda = document.getElementById('btn-laporan-beranda');
+const laporanSkor = document.getElementById('report-score');
+const laporanAkurasi = document.getElementById('report-accuracy');
+const laporanBenar = document.getElementById('report-correct');
+const laporanSalah = document.getElementById('report-wrong');
+const laporanPangkat = document.getElementById('report-rank');
+const laporanEval = document.getElementById('report-eval');
 
-const highScoreMudah = document.getElementById('high-score-mudah');
-const highScoreSedang = document.getElementById('high-score-sedang');
-const highScoreSusah = document.getElementById('high-score-susah');
-const totalBenarEl = document.getElementById('total-benar');
-const totalSalahEl = document.getElementById('total-salah');
-const currentRankTitle = document.getElementById('current-rank-title');
-const btnResetSkor = document.getElementById('btn-reset-skor');
+const highScoreMudah = document.getElementById('best-score-mudah');
+const highScoreSedang = document.getElementById('best-score-sedang');
+const highScoreSusah = document.getElementById('best-score-susah');
+const totalBenarEl = document.getElementById('summary-total-correct');
+const totalSalahEl = document.getElementById('summary-total-wrong');
+const currentRankTitle = document.getElementById('summary-current-rank');
+const summaryPlayerName = document.getElementById('summary-player-name');
 
-const modalLocked = document.getElementById('modal-locked');
-const btnCloseLocked = document.getElementById('btn-close-locked');
-const modalSelesai = document.getElementById('modal-selesai');
-const modalPlayerName = document.getElementById('modal-player-name');
-const btnCloseSelesai = document.getElementById('btn-close-selesai');
+const infoModal = document.getElementById('info-modal');
+const modalTitleEl = document.getElementById('modal-title');
+const modalMsgEl = document.getElementById('modal-msg');
 
 /* =========================================================
    LOCALSTORAGE (SIMPAN, MUAT, RESET)
@@ -100,9 +85,10 @@ function loadProgress() {
     if (!raw) return structuredClone(DEFAULT_PROGRESS);
     const parsed = JSON.parse(raw);
     return {
-      playerName: typeof parsed.playerName === 'string' && parsed.playerName.trim()
-        ? parsed.playerName.trim()
-        : DEFAULT_PROGRESS.playerName,
+      playerName:
+        typeof parsed.playerName === 'string' && parsed.playerName.trim()
+          ? parsed.playerName.trim()
+          : DEFAULT_PROGRESS.playerName,
       highScores: {
         mudah: Number(parsed.highScores?.mudah) || 0,
         sedang: Number(parsed.highScores?.sedang) || 0,
@@ -137,13 +123,19 @@ function resetProgress() {
   renderSkorScreen();
 }
 
+// Penghubung untuk onclick="resetSavedProgress()" di index.html
+function resetSavedProgress() {
+  resetProgress();
+}
+
 /* =========================================================
    NAVIGASI ANTAR-LAYAR & IDENTITAS PEMAIN
 ========================================================= */
 function updatePlayerNameUI() {
   const displayName = progress.playerName || 'Detektif Anonim';
-  if (navPlayerName) navPlayerName.textContent = displayName;
-  if (modalPlayerName) modalPlayerName.textContent = displayName;
+  document.querySelectorAll('[data-player-badge]').forEach((el) => {
+    el.textContent = `Detektif: ${displayName}`;
+  });
 }
 
 function showScreen(targetId) {
@@ -151,43 +143,46 @@ function showScreen(targetId) {
     screen.classList.toggle('active', screen.id === targetId);
   });
 
-  const hideNavbarScreens = ['screen-beranda', 'screen-nama'];
-  if (hideNavbarScreens.includes(targetId)) {
-    topNavbar.classList.add('hidden');
-  } else {
-    topNavbar.classList.remove('hidden');
-  }
+  updatePlayerNameUI();
 
-  const activeNavTarget = ['screen-play', 'screen-feedback', 'screen-laporan'].includes(targetId)
-    ? 'screen-kasus'
-    : targetId;
-
-  navButtons.forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.target === activeNavTarget);
-  });
-
-  if (targetId === 'screen-kasus') {
+  if (targetId === 'screen-levels') {
     renderLevelCards();
-  } else if (targetId === 'screen-skor') {
+  } else if (targetId === 'screen-score') {
     renderSkorScreen();
   }
 
   window.scrollTo(0, 0);
 }
 
+// Penghubung untuk onclick="goToScreen(...)" di index.html
+function goToScreen(targetId) {
+  showScreen(targetId);
+}
+
+// Penghubung untuk onclick="goToNameScreen()" di index.html
+function goToNameScreen() {
+  showScreen('screen-name');
+  if (inputNama) {
+    inputNama.value = progress.playerName === 'Detektif Anonim' ? '' : progress.playerName;
+    inputNama.focus();
+  }
+}
+
 function confirmPlayerName(event) {
   if (event) event.preventDefault();
-  const typedName = inputNama.value.trim();
+  const typedName = inputNama ? inputNama.value.trim() : '';
   progress.playerName = typedName || 'Detektif Anonim';
   saveProgress();
   updatePlayerNameUI();
-  showScreen('screen-kasus');
+  showScreen('screen-levels');
 }
 
 /* =========================================================
    RENDER LEVEL, SOAL, CLUE, DAN CEK JAWABAN
 ========================================================= */
 function renderLevelCards() {
+  if (!btnLevelSusah) return;
+
   if (progress.susahUnlocked) {
     btnLevelSusah.textContent = 'Buka Berkas';
     btnLevelSusah.classList.remove('locked');
@@ -197,14 +192,25 @@ function renderLevelCards() {
   }
 }
 
+// Penghubung untuk onclick="handleHardLevelClick()" di index.html
+function handleHardLevelClick() {
+  startLevel('susah');
+}
+
 function startLevel(levelKey) {
   if (levelKey === 'susah' && !progress.susahUnlocked) {
-    openModal(modalLocked);
+    openModal(
+      'Berkas Tingkat Susah Terkunci',
+      'Selesaikan berkas tingkat Sedang dengan skor minimal 70 untuk membuka kasus tingkat Susah!'
+    );
     return;
   }
 
   if (typeof CASES_DB === 'undefined' || !Array.isArray(CASES_DB[levelKey])) {
-    alert('Data kasus tidak ditemukan. Pastikan file cases.js terhubung.');
+    openModal(
+      'Data Kasus Tidak Ditemukan',
+      'Pastikan file cases.js terhubung dan berada di folder yang sama dengan index.html.'
+    );
     return;
   }
 
@@ -214,11 +220,16 @@ function startLevel(levelKey) {
   gameState.score = 0;
   gameState.correct = 0;
   gameState.wrong = 0;
-  gameState.clueStage = 0;
+  gameState.clueStage = 1;
   gameState.isAnswered = false;
 
   renderCurrentCase();
   showScreen('screen-play');
+}
+
+// Penghubung untuk onclick="startGame(...)" di index.html
+function startGame(levelKey) {
+  startLevel(levelKey);
 }
 
 function renderCurrentCase() {
@@ -227,34 +238,32 @@ function renderCurrentCase() {
   const totalKasus = String(gameState.cases.length).padStart(2, '0');
 
   caseTextEl.textContent = currentCase.text;
-  playLevelLabel.textContent = LEVEL_INFO[gameState.level].label;
-  playCaseNumber.textContent = `${nomorKasus}/${totalKasus}`;
-  playScoreEl.textContent = String(gameState.score);
+  playLevelLabel.textContent = `LEVEL: ${LEVEL_INFO[gameState.level].label}`;
+  playCaseNumber.textContent = `KASUS: ${nomorKasus}/${totalKasus}`;
+  playScoreEl.textContent = `SKOR: ${gameState.score}`;
 
-  gameState.clueStage = 0;
+  gameState.clueStage = 1;
   gameState.isAnswered = false;
 
-  clueCountEl.textContent = '0';
-  btnMintaClue.disabled = false;
-  clueTitleEl.textContent = 'PETUNJUK ANALISIS';
-  clueTextEl.textContent =
-    'Baca naskah kasus di sebelah kiri dengan teliti.\n\nKlik tombol "MINTA CLUE" di atas jika butuh petunjuk bertahap (maksimal 3 clue per kasus).';
+  btnMintaClue.textContent = `MINTA CLUE (1/${currentCase.clues.length})`;
+  clueTitleEl.textContent = 'CLUE 1';
+  clueTextEl.textContent = currentCase.clues[0] || '';
 }
 
 function requestClue() {
   const currentCase = gameState.cases[gameState.currentIndex];
   const maxClues = currentCase.clues.length;
 
-  if (gameState.clueStage >= maxClues) return;
-
-  gameState.clueStage += 1;
-  clueCountEl.textContent = String(gameState.clueStage);
+  // Berputar 1/3 -> 2/3 -> 3/3 -> kembali ke 1/3
+  gameState.clueStage = (gameState.clueStage % maxClues) + 1;
+  btnMintaClue.textContent = `MINTA CLUE (${gameState.clueStage}/${maxClues})`;
   clueTitleEl.textContent = `CLUE ${gameState.clueStage}`;
   clueTextEl.textContent = currentCase.clues[gameState.clueStage - 1];
+}
 
-  if (gameState.clueStage >= maxClues) {
-    btnMintaClue.disabled = true;
-  }
+// Penghubung untuk onclick="revealNextClue()" di index.html
+function revealNextClue() {
+  requestClue();
 }
 
 function formatStatusLabel(answer) {
@@ -273,19 +282,19 @@ function submitAnswer(selectedAnswer) {
     gameState.score += 10;
     gameState.correct += 1;
     feedbackStamp.textContent = 'COMPLETED';
-    feedbackStamp.className = 'stamp stamp-completed';
+    feedbackStamp.className = 'stamp-badge stamp-completed';
     feedbackPoints.textContent = '+10 POIN';
-    feedbackPoints.className = 'points-indicator points-win';
+    feedbackPoints.className = 'points-earned points-plus';
   } else {
     gameState.wrong += 1;
     feedbackStamp.textContent = 'UNSOLVED';
-    feedbackStamp.className = 'stamp stamp-unsolved';
+    feedbackStamp.className = 'stamp-badge stamp-unsolved';
     feedbackPoints.textContent = '-0 POIN';
-    feedbackPoints.className = 'points-indicator points-lose';
+    feedbackPoints.className = 'points-earned points-minus';
   }
 
-  playScoreEl.textContent = String(gameState.score);
-  feedbackStatus.textContent = formatStatusLabel(currentCase.answer);
+  playScoreEl.textContent = `SKOR: ${gameState.score}`;
+  feedbackStatus.textContent = `Status Asli: ${formatStatusLabel(currentCase.answer)}`;
   feedbackExplanation.textContent = currentCase.explanation;
 
   const isLastCase = gameState.currentIndex + 1 >= gameState.cases.length;
@@ -306,6 +315,15 @@ function goToNextCase() {
   }
 }
 
+// Penghubung untuk onclick="nextCase()" dan onclick="replayCurrentLevel()" di index.html
+function nextCase() {
+  goToNextCase();
+}
+
+function replayCurrentLevel() {
+  startLevel(gameState.level);
+}
+
 /* =========================================================
    LAPORAN AKHIR, PANGKAT, & HALAMAN SKOR
 ========================================================= */
@@ -318,7 +336,8 @@ function getSessionRank(score) {
 function getOverallRank() {
   if (progress.highScores.susah >= 70) return 'Kepala Detektif';
   if (progress.highScores.sedang >= 70) return 'Detektif Andal';
-  return 'Detektif Magang';
+  if (progress.highScores.mudah > 0 || progress.highScores.sedang > 0) return 'Detektif Magang';
+  return 'Detektif Pemula';
 }
 
 function finishSession() {
@@ -333,19 +352,31 @@ function finishSession() {
   progress.totalCorrect += gameState.correct;
   progress.totalWrong += gameState.wrong;
 
-  if (gameState.level === 'sedang' && gameState.score >= 70) {
+  let unlockNotice = '';
+  if (gameState.level === 'sedang' && gameState.score >= 70 && !progress.susahUnlocked) {
     progress.susahUnlocked = true;
+    unlockNotice = ' Selamat! Berkas tingkat SUSAH (Kepala Detektif) kini terbuka.';
   }
 
   saveProgress();
 
-  laporanSkor.textContent = String(gameState.score);
-  laporanAkurasi.textContent = String(accuracy);
-  laporanBenar.textContent = String(gameState.correct);
-  laporanSalah.textContent = String(gameState.wrong);
-  laporanPangkat.textContent = sessionRank;
+  laporanSkor.textContent = `SKOR AKHIR: ${gameState.score} / 100`;
+  laporanAkurasi.textContent = `AKURASI: ${accuracy}%`;
+  laporanBenar.textContent = `Benar : ${gameState.correct}`;
+  laporanSalah.textContent = `Salah : ${gameState.wrong}`;
+  laporanPangkat.textContent = `Pangkat : ${sessionRank}`;
 
-  showScreen('screen-laporan');
+  if (laporanEval) {
+    const evalText =
+      gameState.score >= 80
+        ? 'Analisis sangat tajam! Kamu teliti memeriksa sumber, bukti, dan konteks berita.'
+        : gameState.score >= 60
+        ? 'Kerja bagus, Detektif. Periksa kembali detail tanggal dan sumber sebelum memutuskan.'
+        : 'Terus berlatih! Gunakan Buku Panduan dan manfaatkan 3 clue pada tiap kasus.';
+    laporanEval.textContent = evalText + unlockNotice;
+  }
+
+  showScreen('screen-report');
 }
 
 function renderSkorScreen() {
@@ -354,103 +385,47 @@ function renderSkorScreen() {
 
   if (progress.susahUnlocked) {
     highScoreSusah.textContent = `Skor: ${progress.highScores.susah}/100`;
-    highScoreSusah.classList.remove('status-locked-text');
+    highScoreSusah.classList.remove('locked-text');
   } else {
     highScoreSusah.textContent = 'Dikunci';
-    highScoreSusah.classList.add('status-locked-text');
+    highScoreSusah.classList.add('locked-text');
   }
 
-  totalBenarEl.textContent = String(progress.totalCorrect);
-  totalSalahEl.textContent = String(progress.totalWrong);
+  totalBenarEl.textContent = `Total Benar : ${progress.totalCorrect}`;
+  totalSalahEl.textContent = `Total Salah : ${progress.totalWrong}`;
   currentRankTitle.textContent = getOverallRank();
+  if (summaryPlayerName) {
+    summaryPlayerName.textContent = `Agen: ${progress.playerName}`;
+  }
 }
 
 /* =========================================================
    MODAL POP-UP
 ========================================================= */
-function openModal(modalEl) {
-  modalEl.classList.remove('hidden');
+function openModal(title, message) {
+  if (modalTitleEl) modalTitleEl.textContent = title;
+  if (modalMsgEl) modalMsgEl.textContent = message;
+  if (infoModal) infoModal.classList.add('active');
 }
 
-function closeModal(modalEl) {
-  modalEl.classList.add('hidden');
+// Penghubung untuk onclick="openExitModal()" di index.html
+function openExitModal() {
+  openModal(
+    'Sesi Investigasi Selesai',
+    `Terima kasih telah bertugas, ${progress.playerName}! Silakan tutup tab browser ini untuk keluar dari permainan.`
+  );
 }
 
-/* =========================================================
-   EVENT LISTENERS & INISIALISASI
-========================================================= */
-btnMulai.addEventListener('click', () => {
-  inputNama.value = progress.playerName === 'Detektif Anonim' ? '' : progress.playerName;
-  showScreen('screen-nama');
-  inputNama.focus();
-});
-
-btnPanduan.addEventListener('click', () => {
-  showScreen('screen-panduan');
-});
-
-btnSelesai.addEventListener('click', () => {
-  updatePlayerNameUI();
-  openModal(modalSelesai);
-});
-
-formNama.addEventListener('submit', confirmPlayerName);
-
-navButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const target = btn.dataset.target;
-    if (target) showScreen(target);
-  });
-});
-
-levelButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const selectedLevel = btn.dataset.selectLevel;
-    if (selectedLevel) startLevel(selectedLevel);
-  });
-});
-
-btnMintaClue.addEventListener('click', requestClue);
-
-decisionButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const answer = btn.dataset.answer;
-    if (answer) submitAnswer(answer);
-  });
-});
-
-btnNextCase.addEventListener('click', goToNextCase);
-
-btnMainLagi.addEventListener('click', () => {
-  startLevel(gameState.level);
-});
-
-btnLaporanBeranda.addEventListener('click', () => {
-  showScreen('screen-beranda');
-});
-
-if (btnResetSkor) {
-  btnResetSkor.addEventListener('click', resetProgress);
+function closeModal() {
+  if (infoModal) infoModal.classList.remove('active');
 }
-
-btnCloseLocked.addEventListener('click', () => closeModal(modalLocked));
-btnCloseSelesai.addEventListener('click', () => closeModal(modalSelesai));
-
-[modalLocked, modalSelesai].forEach((modal) => {
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal(modal);
-  });
-});
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    closeModal(modalLocked);
-    closeModal(modalSelesai);
-  }
+  if (e.key === 'Escape') closeModal();
 });
 
 // Inisialisasi saat halaman pertama kali dibuka
 updatePlayerNameUI();
 renderLevelCards();
 renderSkorScreen();
-showScreen('screen-beranda');
+showScreen('screen-landing');

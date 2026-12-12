@@ -3,395 +3,370 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Find The Hoax - Investigasi Literasi Digital</title>
-  <!-- Font sesuai desain mockup: Space Mono & Oswald/Anton untuk angka/stempel -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
-    rel="stylesheet"
-  />
+  <title>Find The Hoax - Game Edukasi Detektif Fakta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
   <!-- =========================================================
-       TOP NAVIGATION BAR (Tampil pada Layar 3 s/d 10)
+1. LANDING / BERANDA
   ========================================================== -->
-  <header id="top-navbar" class="navbar hidden">
-    <div class="nav-player">
-      Agen: <span id="nav-player-name">Detektif Anonim</span>
+  <section id="screen-landing" class="screen desk-screen active">
+    <img class="custom-bg-img" src="assets/bg-beranda.png" alt="Background Beranda" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none'">
+
+    <div class="desk-props">
+      <div class="prop-folder-left">
+        <div class="prop-stamp-sopicidios">SOPICIDIOS</div><br>
+        <div class="prop-stamp-expediente">EXPEDIENTE</div>
+        <div style="font-weight:700; font-size:14px; line-height:1.4;">CASOS POLICIALES<br>ANTIGUOS</div>
+      </div>
+      <div class="prop-coffee-ring"></div>
+      <div class="prop-magnifier"></div>
     </div>
-    <nav class="nav-links">
-      <button type="button" class="nav-btn" data-target="screen-beranda">Beranda</button>
-      <button type="button" class="nav-btn" data-target="screen-panduan">Buku Panduan</button>
-      <button type="button" class="nav-btn active" data-target="screen-kasus">Kasus</button>
-      <button type="button" class="nav-btn" data-target="screen-skor">Skor</button>
+
+    <div class="landing-content">
+      <h1 class="game-title">FIND THE HOAX</h1>
+
+      <div class="logo-wrapper">
+        <img class="custom-logo-img" src="assets/logo-detektif.png" alt="Logo Detektif" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none'">
+        <div class="logo-circle">
+          <div class="logo-hoax-stamp">HOAX</div>
+          <svg class="detective-svg" viewBox="0 0 160 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M48 45 C52 24, 92 22, 102 42 L118 48 C110 53, 98 53, 94 52 L92 64 C95 68, 96 74, 93 78 L99 84 L92 88 L91 96 C88 101, 80 102, 76 101 L76 110 C94 116, 105 132, 106 154 L102 182 C78 189, 44 188, 28 176 C26 148, 35 122, 52 108 L46 95 L54 88 C51 78, 52 64, 56 54 L41 51 C43 48, 45 46, 48 45 Z" fill="#050505"/>
+            <path d="M92 92 C98 95, 103 93, 104 86 L108 86 L107 95 C105 100, 96 100, 90 95 Z" fill="#050505"/>
+            <circle cx="116" cy="70" r="13" stroke="#050505" stroke-width="3.5" fill="rgba(255,255,255,0.12)"/>
+            <line x1="111" y1="82" x2="104" y2="104" stroke="#050505" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="menu-buttons">
+        <button class="pill-btn-menu" onclick="goToNameScreen()">Mulai</button>
+        <button class="pill-btn-menu" onclick="openExitModal()">Selesai</button>
+        <button class="pill-btn-menu" onclick="goToScreen('screen-guide')">Panduan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+2. INPUT NAMA DETEKTIF
+  ========================================================== -->
+  <section id="screen-name" class="screen desk-screen">
+    <img class="custom-bg-img" src="assets/bg-beranda.png" alt="Background Beranda" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none'">
+
+    <div class="desk-props">
+      <div class="prop-folder-left">
+        <div class="prop-stamp-sopicidios">SOPICIDIOS</div><br>
+        <div class="prop-stamp-expediente">EXPEDIENTE</div>
+        <div style="font-weight:700; font-size:14px; line-height:1.4;">CASOS POLICIALES<br>ANTIGUOS</div>
+      </div>
+      <div class="prop-coffee-ring"></div>
+      <div class="prop-magnifier"></div>
+    </div>
+
+    <div class="landing-content">
+      <h1 class="game-title">FIND THE HOAX</h1>
+
+      <div class="logo-wrapper">
+        <img class="custom-logo-img" src="assets/logo-detektif.png" alt="Logo Detektif" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none'">
+        <div class="logo-circle">
+          <div class="logo-hoax-stamp">HOAX</div>
+          <svg class="detective-svg" viewBox="0 0 160 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M48 45 C52 24, 92 22, 102 42 L118 48 C110 53, 98 53, 94 52 L92 64 C95 68, 96 74, 93 78 L99 84 L92 88 L91 96 C88 101, 80 102, 76 101 L76 110 C94 116, 105 132, 106 154 L102 182 C78 189, 44 188, 28 176 C26 148, 35 122, 52 108 L46 95 L54 88 C51 78, 52 64, 56 54 L41 51 C43 48, 45 46, 48 45 Z" fill="#050505"/>
+            <path d="M92 92 C98 95, 103 93, 104 86 L108 86 L107 95 C105 100, 96 100, 90 95 Z" fill="#050505"/>
+            <circle cx="116" cy="70" r="13" stroke="#050505" stroke-width="3.5" fill="rgba(255,255,255,0.12)"/>
+            <line x1="111" y1="82" x2="104" y2="104" stroke="#050505" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="name-input-area">
+        <input
+          type="text"
+          id="input-player-name"
+          class="name-pill-input"
+          placeholder="Nama"
+          maxlength="24"
+          onkeydown="if(event.key === 'Enter') confirmPlayerName()"
+        />
+        <button class="btn-submit-name" title="Lanjut Pilih Kasus" onclick="confirmPlayerName()">-&gt;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+3. PILIH KASUS / TINGKAT KESULITAN
+  ========================================================== -->
+  <section id="screen-levels" class="screen">
+    <nav class="top-navbar">
+      <span class="nav-player-tag" data-player-badge></span>
+      <div class="nav-links">
+        <button class="nav-link" onclick="goToScreen('screen-landing')">Beranda</button>
+        <button class="nav-link" onclick="goToScreen('screen-guide')">Buku Panduan</button>
+        <button class="nav-link active" onclick="goToScreen('screen-levels')">Kasus</button>
+        <button class="nav-link" onclick="goToScreen('screen-score')">Skor</button>
+      </div>
     </nav>
-  </header>
 
-  <main id="app-container">
-    <!-- =========================================================
-         LAYAR 1: BERANDA (1.Beranda.jpg)
-    ========================================================== -->
-    <section id="screen-beranda" class="screen screen-desk active">
-      <div class="desk-center-wrapper">
-        <h1 class="main-title">FIND THE HOAX</h1>
+    <div class="screen-body levels-body">
+      <div class="hard-pill header-pilih-kasus">Pilih Kasus</div>
 
-        <div class="logo-wrapper">
-          <img src="assets/Logo.png" alt="Logo Detektif Find The Hoax" class="detective-logo" />
+      <div class="levels-grid">
+        <div class="level-card">
+          <h2>Mudah</h2>
+          <div class="rank-sub">Detektif Magang</div>
+          <p>Kasus tingkat dasar. Ungkap berita palsu dengan tanda-tanda mencolok seperti judul sensasional, tata bahasa kacau, dan sumber yang tidak jelas</p>
+          <button class="btn-buka-berkas" onclick="startGame('mudah')">Buka Berkas</button>
         </div>
 
-        <div class="beranda-menu">
-          <button type="button" id="btn-mulai" class="pill-btn pill-btn-menu">Mulai</button>
-          <button type="button" id="btn-selesai" class="pill-btn pill-btn-menu">Selesai</button>
-          <button type="button" id="btn-panduan" class="pill-btn pill-btn-menu">Panduan</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         LAYAR 2: INPUT NAMA PEMAIN (2.Nama.jpg)
-    ========================================================== -->
-    <section id="screen-nama" class="screen screen-desk">
-      <div class="desk-center-wrapper">
-        <h1 class="main-title">FIND THE HOAX</h1>
-
-        <div class="logo-wrapper">
-          <img src="assets/Logo.png" alt="Logo Detektif Find The Hoax" class="detective-logo" />
+        <div class="level-card">
+          <h2>Sedang</h2>
+          <div class="rank-sub">Detektif Andal</div>
+          <p>Kasus penuh jebakan konteks. Analisis keaslian tanggal foto, telusuri jejak sumber kutipan, dan bedakan fakta yang dipelintir dari berita asli</p>
+          <button class="btn-buka-berkas" onclick="startGame('sedang')">Buka Berkas</button>
         </div>
 
-        <form id="form-nama" class="nama-form" autocomplete="off">
-          <input
-            type="text"
-            id="input-nama"
-            class="pill-input"
-            placeholder="Nama"
-            maxlength="24"
-            aria-label="Masukkan Nama Detektif"
-          />
-          <button type="submit" id="btn-submit-nama" class="circle-btn" aria-label="Lanjut">
-            -&gt;
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         LAYAR 3: PILIH KASUS / TINGKAT KESULITAN (3.level.png)
-    ========================================================== -->
-    <section id="screen-kasus" class="screen screen-board">
-      <div class="board-container">
-        <div class="header-pill-wrapper">
-          <h2 class="header-pill">Pilih Kasus</h2>
-        </div>
-
-        <div class="level-grid">
-          <!-- Kartu Mudah -->
-          <article class="level-card" data-level="mudah">
-            <h3 class="level-title">Mudah</h3>
-            <p class="level-rank">Detektif Magang</p>
-            <p class="level-desc">
-              Kasus tingkat dasar. Ungkap berita palsu dengan tanda-tanda mencolok seperti judul
-              sensasional, tata bahasa kacau, dan sumber yang tidak jelas
-            </p>
-            <button type="button" class="pill-btn pill-btn-card" data-select-level="mudah">
-              Buka Berkas
-            </button>
-          </article>
-
-          <!-- Kartu Sedang -->
-          <article class="level-card" data-level="sedang">
-            <h3 class="level-title">Sedang</h3>
-            <p class="level-rank">Detektif Andal</p>
-            <p class="level-desc">
-              Kasus penuh jebakan konteks. Analisis keaslian tanggal foto, telusuri jejak sumber
-              kutipan, dan bedakan fakta yang dipelintir dari berita asli
-            </p>
-            <button type="button" class="pill-btn pill-btn-card" data-select-level="sedang">
-              Buka Berkas
-            </button>
-          </article>
-
-          <!-- Kartu Susah -->
-          <article class="level-card" data-level="susah">
-            <h3 class="level-title">Susah</h3>
-            <p class="level-rank">Kepala Detektif</p>
-            <p class="level-desc">
-              Kasus tingkat tinggi. Hadapi manipulasi data, situs tiruan, hingga konten rekayasa
-              canggih yang menyamarkan kebohongan di balik sebagian fakta
-            </p>
-            <button
-              type="button"
-              id="btn-level-susah"
-              class="pill-btn pill-btn-card locked"
-              data-select-level="susah"
-            >
-              DIKUNCI
-            </button>
-          </article>
+        <div class="level-card">
+          <h2>Susah</h2>
+          <div class="rank-sub">Kepala Detektif</div>
+          <p>Kasus tingkat tinggi. Hadapi manipulasi data, situs tiruan, hingga konten rekayasa canggih yang menyamarkan kebohongan di balik sebagian fakta</p>
+          <button id="btn-level-susah" class="btn-buka-berkas locked" onclick="handleHardLevelClick()">DIKUNCI</button>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- =========================================================
-         LAYAR 4: LAYAR BERMAIN / ANALISIS KASUS (4.Kasus.jpg)
-    ========================================================== -->
-    <section id="screen-play" class="screen screen-board">
+  <!-- =========================================================
+4. LAYAR BERMAIN / FIND THE HOAX CHALLENGE
+  ========================================================== -->
+  <section id="screen-play" class="screen">
+    <nav class="top-navbar">
+      <span class="nav-player-tag" data-player-badge></span>
+      <div class="nav-links">
+        <button class="nav-link" onclick="goToScreen('screen-landing')">Beranda</button>
+        <button class="nav-link" onclick="goToScreen('screen-guide')">Buku Panduan</button>
+        <button class="nav-link active" onclick="goToScreen('screen-levels')">Kasus</button>
+        <button class="nav-link" onclick="goToScreen('screen-score')">Skor</button>
+      </div>
+    </nav>
+
+    <div class="screen-body play-body">
       <div class="play-layout">
-        <!-- Sisi Kiri: Lembar Kertas Kasus Bergaris -->
         <div class="paper-stack">
           <div class="paper-back"></div>
-          <article class="paper-front">
-            <div id="case-text" class="case-content">
-              [KABAR VIRAL] Mulai Malam Ini! Seluruh Aktivitas di Luar Rumah Wajib Dihentikan Total
-              karena Penyemprotan Racun Udara Skala Besar
-              <br /><br />
-              Beredar pesan berantai di WhatsApp yang mengimbau seluruh warga untuk tidak keluar
-              rumah mulai pukul 22.00 WIB malam ini.
-              <br /><br />
-              Hal ini dikarenakan akan ada penyemprotan racun udara/disinfektan secara massal
-              menggunakan pesawat militer untuk membasmi virus dan penyakit.
-              <br /><br />
-              Warga juga diminta untuk menutup rapat semua pintu, jendela, serta mengamankan jemuran
-              dan tempat penampungan air.
-              <br /><br />
-              Harap sebarkan ke keluarga dan grup sebelah agar semua waspada!
-            </div>
-          </article>
+          <div class="paper-front">
+            <div id="case-text" class="case-article-text"></div>
+          </div>
         </div>
 
-        <!-- Sisi Kanan: Status, Clue, dan Tombol Keputusan -->
-        <div class="play-controls">
-          <div class="status-badges">
-            <div class="status-pill">LEVEL: <span id="play-level-label">DETEKTIF MAGANG</span></div>
-            <div class="status-pill">KASUS: <span id="play-case-number">04/10</span></div>
-            <div class="status-pill">SKOR:<span id="play-score">50</span></div>
+        <div class="play-right-col">
+          <div class="hud-row">
+            <div id="hud-level" class="hud-pill">LEVEL: DETEKTIF MAGANG</div>
+            <div id="hud-case" class="hud-pill">KASUS: 01/10</div>
+            <div id="hud-score" class="hud-pill">SKOR: 0</div>
           </div>
 
-          <div class="clue-btn-wrapper">
-            <button type="button" id="btn-minta-clue" class="pill-btn pill-btn-clue">
-              MINTA CLUE (<span id="clue-count">1</span>/3)
-            </button>
+          <div class="clue-btn-wrap">
+            <button id="btn-clue" class="btn-minta-clue" onclick="revealNextClue()">MINTA CLUE (1/3)</button>
           </div>
 
-          <div id="clue-box" class="clue-box">
-            <p id="clue-title" class="clue-heading">CLUE 1</p>
-            <p id="clue-text" class="clue-body">
-              Perhatikan pengirim atau pembuat beritanya.
-              <br /><br />
-              Mengapa tidak ada nama instansi resmi atau dokumen formal dari pemerintah yang
-              dilampirkan dalam pesan 'darurat' sebesar ini?
-            </p>
+          <div class="clue-box">
+            <div id="clue-title" class="clue-box-title">CLUE 1</div>
+            <div id="clue-text" class="clue-box-text"></div>
           </div>
 
-          <div class="decision-buttons">
-            <button type="button" id="btn-fakta" class="decision-btn btn-fakta" data-answer="FAKTA">
-              FAKTA
-            </button>
-            <button type="button" id="btn-hoax" class="decision-btn btn-hoax" data-answer="HOAX">
-              HOAX
-            </button>
-            <button
-              type="button"
-              id="btn-unverified"
-              class="decision-btn btn-unverified"
-              data-answer="BELUM TERVERIFIKASI"
-            >
-              BELUM<br />TERVERIFIKASI
-            </button>
+          <div class="answer-buttons-row">
+            <button class="btn-verdict btn-fakta" onclick="submitAnswer('FAKTA')">FAKTA</button>
+            <button class="btn-verdict btn-hoax" onclick="submitAnswer('HOAX')">HOAX</button>
+            <button class="btn-verdict btn-unverified" onclick="submitAnswer('BELUM TERVERIFIKASI')">BELUM<br>TERVERIFIKASI</button>
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- =========================================================
-         LAYAR 5, 6, 7: UMPAN BALIK JAWABAN (5.benar, 6.salah, 7.tidak terverifikasi)
-    ========================================================== -->
-    <section id="screen-feedback" class="screen screen-board">
-      <div class="feedback-wrapper">
-        <article class="torn-paper-card">
-          <!-- Stempel COMPLETED (Hijau) / UNSOLVED (Merah) -->
-          <div id="feedback-stamp" class="stamp stamp-completed">COMPLETED</div>
-
-          <!-- Poin +10 POIN / -0 POIN -->
-          <div id="feedback-points" class="points-indicator points-win">+10 POIN</div>
-
-          <div class="feedback-body">
-            <p class="feedback-status-line">
-              Status Asli: <span id="feedback-status">HOAX</span>
-            </p>
-            <p id="feedback-explanation" class="feedback-explanation">
-              Tidak ada pengumuman resmi dari TNI maupun Kemenkes terkait penyemportan udara.
-              Pesan berantai tanpa sumber resmi dan mendesak penyebaran adalah ciri Hoax
-            </p>
-          </div>
-
-          <div class="feedback-action">
-            <button type="button" id="btn-next-case" class="pill-btn pill-btn-next">
-              Lanjut Kasus Berikutnya -&gt;
-            </button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         LAYAR 8: LAPORAN AKHIR INVESTIGASI (8.laporan.png)
-    ========================================================== -->
-    <section id="screen-laporan" class="screen screen-board">
-      <div class="board-container">
-        <div class="header-pill-wrapper">
-          <h2 class="header-pill header-pill-wide">LAPORAN AKHIR INVESTIGASI</h2>
-        </div>
-
-        <article class="cream-panel laporan-panel">
-          <p class="laporan-stat-main">SKOR AKHIR: <span id="laporan-skor">80</span> / 100</p>
-          <p class="laporan-stat-main">AKURASI: <span id="laporan-akurasi">80</span>%</p>
-
-          <div class="laporan-boxes">
-            <div class="stat-outline-box box-benar">
-              Benar : <span id="laporan-benar">8</span>
-            </div>
-            <div class="stat-outline-box box-salah">
-              Salah : <span id="laporan-salah">2</span>
-            </div>
-          </div>
-
-          <div class="rank-badge-box">
-            Pangkat : <span id="laporan-pangkat">Detektif Andal</span>
-          </div>
-
-          <div class="laporan-actions">
-            <button type="button" id="btn-main-lagi" class="pill-btn pill-btn-action">
-              MAIN LAGI
-            </button>
-            <button type="button" id="btn-laporan-beranda" class="pill-btn pill-btn-action">
-              BERANDA
-            </button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         LAYAR 9: SKOR & PENCAPAIAN (9.skor akhir.png)
-    ========================================================== -->
-    <section id="screen-skor" class="screen screen-board">
-      <div class="board-container">
-        <div class="header-pill-wrapper">
-          <h2 class="header-pill">Skor &amp; Pencapaian</h2>
-        </div>
-
-        <div class="skor-top-grid">
-          <article class="cream-card skor-level-card">
-            <h3 class="skor-level-title">Mudah</h3>
-            <p class="skor-level-sub">Detektif Magang</p>
-            <p id="high-score-mudah" class="skor-level-value">Skor: 0/100</p>
-          </article>
-
-          <article class="cream-card skor-level-card">
-            <h3 class="skor-level-title">Sedang</h3>
-            <p class="skor-level-sub">Detektif Andal</p>
-            <p id="high-score-sedang" class="skor-level-value">Skor: 0/100</p>
-          </article>
-
-          <article class="cream-card skor-level-card">
-            <h3 class="skor-level-title">Susah</h3>
-            <p class="skor-level-sub">Kepala Detektif</p>
-            <p id="high-score-susah" class="skor-level-value status-locked-text">Dikunci</p>
-          </article>
-        </div>
-
-        <article class="cream-card skor-bottom-card">
-          <div class="skor-totals">
-            <p>Total Benar : <span id="total-benar">0</span></p>
-            <p>Total Salah : <span id="total-salah">0</span></p>
-          </div>
-          <div class="skor-current-rank">
-            <p>Pangkat Anda Saat Ini:</p>
-            <p id="current-rank-title">Detektif Magang</p>
-          </div>
-        </article>
-
-        <div class="skor-reset-wrapper">
-          <button type="button" id="btn-reset-skor" class="pill-btn pill-btn-reset">
-            Reset Riwayat Skor
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         LAYAR 10: BUKU PANDUAN DETEKTIF (10.buku panduan.png)
-    ========================================================== -->
-    <section id="screen-panduan" class="screen screen-board">
-      <div class="board-container panduan-container">
-        <div class="panduan-header">
-          <h2 class="panduan-title">Buku Panduan Detektif</h2>
-          <p class="panduan-subtitle">
-            Empat petunjuk yang selalu diperiksa sebelum percaya atau membagikan informasi
-          </p>
-        </div>
-
-        <div class="panduan-grid">
-          <article class="cream-card panduan-card">
-            <p class="petunjuk-label">PETUNJUK 1 :</p>
-            <h3 class="petunjuk-topic">Sumber</h3>
-            <p class="petunjuk-desc">Apakah media atau akunnya dikenal dan dapat dipercaya?</p>
-          </article>
-
-          <article class="cream-card panduan-card">
-            <p class="petunjuk-label">PETUNJUK 2 :</p>
-            <h3 class="petunjuk-topic">Tanggal</h3>
-            <p class="petunjuk-desc">Apakah informasinya masih baru atau sudah lama?</p>
-          </article>
-
-          <article class="cream-card panduan-card">
-            <p class="petunjuk-label">PETUNJUK 3 :</p>
-            <h3 class="petunjuk-topic">Bukti</h3>
-            <p class="petunjuk-desc">Apakah ada data, kutipan, atau penelitian pendukung?</p>
-          </article>
-
-          <article class="cream-card panduan-card">
-            <p class="petunjuk-label">PETUNJUK 4 :</p>
-            <h3 class="petunjuk-topic">Konteks</h3>
-            <p class="petunjuk-desc">Apakah gambar atau judul dipakai sesuai kejadian aslinya?</p>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
   <!-- =========================================================
-       POP-UP 11: BERKAS TERKUNCI (11. pop up kalau klik berkas yg masih terkunci.png)
+       5 & 6. HASIL JAWABAN + PENJELASAN
   ========================================================== -->
-  <div id="modal-locked" class="modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <h3 class="modal-title">Berkas Terkunci</h3>
-      <p class="modal-desc">
-        Selesaikan investigasi tingkat Sedang (Detektif Andal) dengan skor minimal 70 terlebih
-        dahulu untuk membuka akses kasus tingkat Susah!
-      </p>
-      <button type="button" id="btn-close-locked" class="pill-btn pill-btn-modal">Tutup</button>
+  <section id="screen-feedback" class="screen">
+    <nav class="top-navbar">
+      <span class="nav-player-tag" data-player-badge></span>
+      <div class="nav-links">
+        <button class="nav-link" onclick="goToScreen('screen-landing')">Beranda</button>
+        <button class="nav-link" onclick="goToScreen('screen-guide')">Buku Panduan</button>
+        <button class="nav-link active" onclick="goToScreen('screen-levels')">Kasus</button>
+        <button class="nav-link" onclick="goToScreen('screen-score')">Skor</button>
+      </div>
+    </nav>
+
+    <div class="screen-body feedback-body">
+      <div class="feedback-paper-wrap">
+        <div id="feedback-stamp" class="stamp-badge stamp-completed">COMPLETED</div>
+
+        <div class="feedback-paper">
+          <div id="feedback-points" class="points-earned points-plus">+10 POIN</div>
+
+          <div id="feedback-status" class="feedback-status-title">Status Asli: HOAX</div>
+          <div id="feedback-desc" class="feedback-explanation"></div>
+
+          <button id="btn-next-case" class="hard-pill btn-next-case" onclick="nextCase()">Lanjut Kasus Berikutnya -&gt;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+7. LAPORAN AKHIR INVESTIGASI
+  ========================================================== -->
+  <section id="screen-report" class="screen">
+    <nav class="top-navbar">
+      <span class="nav-player-tag" data-player-badge></span>
+      <div class="nav-links">
+        <button class="nav-link" onclick="goToScreen('screen-landing')">Beranda</button>
+        <button class="nav-link" onclick="goToScreen('screen-guide')">Buku Panduan</button>
+        <button class="nav-link active" onclick="goToScreen('screen-levels')">Kasus</button>
+        <button class="nav-link" onclick="goToScreen('screen-score')">Skor</button>
+      </div>
+    </nav>
+
+    <div class="screen-body report-body">
+      <div class="hard-pill header-laporan">LAPORAN AKHIR INVESTIGASI</div>
+
+      <div class="report-card">
+        <div id="report-score" class="report-big-stat">SKOR AKHIR: 80 / 100</div>
+        <div id="report-accuracy" class="report-big-stat">AKURASI: 80%</div>
+
+        <div class="report-boxes-row">
+          <div id="report-correct" class="stat-box stat-box-benar">Benar : 8</div>
+          <div id="report-wrong" class="stat-box stat-box-salah">Salah : 2</div>
+        </div>
+
+        <div id="report-rank" class="rank-box">Pangkat : Detektif Andal</div>
+
+        <div id="report-eval" class="eval-note"></div>
+
+        <div class="report-actions">
+          <button class="hard-pill btn-report-action" onclick="replayCurrentLevel()">MAIN LAGI</button>
+          <button class="hard-pill btn-report-action" onclick="goToScreen('screen-landing')">BERANDA</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+8. SKOR & PENCAPAIAN
+  ========================================================== -->
+  <section id="screen-score" class="screen">
+    <nav class="top-navbar">
+      <span class="nav-player-tag" data-player-badge></span>
+      <div class="nav-links">
+        <button class="nav-link" onclick="goToScreen('screen-landing')">Beranda</button>
+        <button class="nav-link" onclick="goToScreen('screen-guide')">Buku Panduan</button>
+        <button class="nav-link" onclick="goToScreen('screen-levels')">Kasus</button>
+        <button class="nav-link active" onclick="goToScreen('screen-score')">Skor</button>
+      </div>
+    </nav>
+
+    <div class="screen-body score-body">
+      <div class="hard-pill header-skor">Skor &amp; Pencapaian</div>
+
+      <div class="score-levels-grid">
+        <div class="score-level-card">
+          <div class="score-level-title">Mudah</div>
+          <div class="score-level-sub">Detektif Magang</div>
+          <div id="best-score-mudah" class="score-level-value">Skor: 0/100</div>
+        </div>
+
+        <div class="score-level-card">
+          <div class="score-level-title">Sedang</div>
+          <div class="score-level-sub">Detektif Andal</div>
+          <div id="best-score-sedang" class="score-level-value">Skor: 0/100</div>
+        </div>
+
+        <div class="score-level-card">
+          <div class="score-level-title">Susah</div>
+          <div class="score-level-sub">Kepala Detektif</div>
+          <div id="best-score-susah" class="score-level-value locked-text">Dikunci</div>
+        </div>
+      </div>
+
+      <div class="score-summary-card">
+        <div class="score-totals-col">
+          <div id="summary-total-correct" class="score-total-line">Total Benar : 0</div>
+          <div id="summary-total-wrong" class="score-total-line">Total Salah : 0</div>
+        </div>
+
+        <div class="score-rank-col">
+          <div class="score-rank-label">Pangkat Anda Saat Ini:</div>
+          <div id="summary-current-rank" class="score-rank-value">Detektif Pemula</div>
+          <div id="summary-player-name" class="score-player-sub"></div>
+        </div>
+      </div>
+
+      <button class="btn-reset-progress" onclick="resetSavedProgress()">Reset Riwayat Skor</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+9. BUKU PANDUAN DETEKTIF
+  ========================================================== -->
+  <section id="screen-guide" class="screen">
+    <nav class="top-navbar">
+      <span class="nav-player-tag" data-player-badge></span>
+      <div class="nav-links">
+        <button class="nav-link" onclick="goToScreen('screen-landing')">Beranda</button>
+        <button class="nav-link active" onclick="goToScreen('screen-guide')">Buku Panduan</button>
+        <button class="nav-link" onclick="goToScreen('screen-levels')">Kasus</button>
+        <button class="nav-link" onclick="goToScreen('screen-score')">Skor</button>
+      </div>
+    </nav>
+
+    <div class="screen-body guide-body">
+      <div class="guide-header-wrap">
+        <h1 class="guide-title">Buku Panduan Detektif</h1>
+        <p class="guide-subtitle">Empat petunjuk yang selalu diperiksa sebelum percaya atau membagikan informasi</p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-card">
+          <div class="guide-step-red">PETUNJUK 1 :</div>
+          <div class="guide-step-title">Sumber</div>
+          <div class="guide-step-desc">Apakah media atau akunnya dikenal dan dapat dipercaya?</div>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-step-red">PETUNJUK 2 :</div>
+          <div class="guide-step-title">Tanggal</div>
+          <div class="guide-step-desc">Apakah informasinya masih baru atau sudah lama?</div>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-step-red">PETUNJUK 3 :</div>
+          <div class="guide-step-title">Bukti</div>
+          <div class="guide-step-desc">Apakah ada data, kutipan, atau penelitian pendukung?</div>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-step-red">PETUNJUK 4 :</div>
+          <div class="guide-step-title">Konteks</div>
+          <div class="guide-step-desc">Apakah gambar atau judul dipakai sesuai kejadian aslinya?</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Info -->
+  <div id="info-modal" class="modal-overlay" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 id="modal-title">Info Detektif</h3>
+      <p id="modal-msg"></p>
+      <button class="hard-pill" style="padding: 12px 32px; font-size: 18px; cursor: pointer;" onclick="closeModal()">Tutup</button>
     </div>
   </div>
 
-  <!-- =========================================================
-       POP-UP 12: SESI INVESTIGASI SELESAI (12. pop up kalau di menu klik selesai.png)
-  ========================================================== -->
-  <div id="modal-selesai" class="modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <h3 class="modal-title">Sesi Investigasi Selesai</h3>
-      <p class="modal-desc">
-        Terima kasih telah bermain Find The Hoax,
-        <span id="modal-player-name">Detektif Anonim</span>! Tetap kritis memeriksa sumber, tanggal,
-        bukti, dan konteks sebelum membagikan informasi di media sosial.
-      </p>
-      <button type="button" id="btn-close-selesai" class="pill-btn pill-btn-modal">Tutup</button>
-    </div>
-  </div>
-
-  <!-- Database Kasus & Logika Permainan -->
   <script src="cases.js"></script>
   <script src="script.js"></script>
 </body>
