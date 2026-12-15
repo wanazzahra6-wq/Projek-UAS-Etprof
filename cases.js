@@ -312,3 +312,13 @@ const CASES_DB = {
     }
   ]
 };
+
+@media (min-width: 981px) and (max-width: 1680px) {
+  body {
+    zoom: 0.8;
+  }
+
+  .screen {
+    min-height: 125vh;
+  }
+}
