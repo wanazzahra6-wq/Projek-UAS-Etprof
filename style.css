@@ -11,6 +11,7 @@
   --red-stamp: #C81D1D;
   --red-lock: #D91E18;
   --text-dark: #111111;
+  --font-mono: 'Space Mono', monospace;
 }
 
 * {

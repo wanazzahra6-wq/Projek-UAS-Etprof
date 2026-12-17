@@ -290,7 +290,7 @@ function submitAnswer(selectedAnswer) {
     feedbackStamp.textContent = 'UNSOLVED';
     feedbackStamp.className = 'stamp-badge stamp-unsolved';
     feedbackPoints.textContent = '-0 POIN';
-    feedbackPoints.className = 'points-earned points-minus';
+    feedbackPoints.className = 'points-earned points-zero';
   }
 
   playScoreEl.textContent = `SKOR: ${gameState.score}`;
@@ -405,7 +405,7 @@ function renderSkorScreen() {
 function openModal(title, message) {
   if (modalTitleEl) modalTitleEl.textContent = title;
   if (modalMsgEl) modalMsgEl.textContent = message;
-  if (infoModal) infoModal.classList.add('active');
+  if (infoModal) infoModal.classList.add('show');
 }
 
 // Penghubung untuk onclick="openExitModal()" di index.html
@@ -417,7 +417,7 @@ function openExitModal() {
 }
 
 function closeModal() {
-  if (infoModal) infoModal.classList.remove('active');
+  if (infoModal) infoModal.classList.remove('show');
 }
 
 document.addEventListener('keydown', (e) => {
